@@ -1,0 +1,69 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Parko — Bog'lanish</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" /><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /><style>/* Custom styles */
+.hero-bg {
+  background: radial-gradient(1000px 500px at 10% 20%, rgba(59,130,246,0.10), transparent 10%),
+              radial-gradient(800px 400px at 90% 80%, rgba(16,185,129,0.06), transparent 8%),
+              linear-gradient(180deg, #071029 0%, #071a2a 100%);
+}
+.glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.04); }
+.card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius: 12px; }
+.deep { box-shadow: 0 10px 30px rgba(2,6,23,0.6); }
+#map { height: 520px; border-radius: 12px; }
+.lottie-large { width: 320px; height: 240px; }
+.small-icon { width:48px; height:48px; }
+@media (max-width: 768px){ #map{height:320px} .lottie-large{width:240px;height:180px} }
+</style></head><body class="hero-bg min-h-screen text-gray-100 antialiased">
+<header class="max-w-7xl mx-auto p-6 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center shadow-2xl">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 12c0-4.418 3.582-8 8-8v8h8" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1 class="text-lg font-semibold">Parko</h1>
+      <div class="text-sm text-slate-200/70">Online Parkovka • O'zbekiston</div>
+    </div>
+  </div>
+  <nav class="flex items-center gap-4">
+    <a class="px-4 py-2 rounded-full text-sm hover:bg-white/5" href="index.html">Home</a>
+    <a class="px-4 py-2 rounded-full text-sm hover:bg-white/5" href="search.html">Qidiruv</a>
+    <a class="px-4 py-2 rounded-full text-sm hover:bg-white/5" href="features.html">Afzalliklar</a>
+    <a class="px-4 py-2 rounded-full text-sm hover:bg-white/5" href="pricing.html">Premium</a>
+    <a class="px-4 py-2 rounded-full text-sm hover:bg-white/5" href="about.html">Biz Haqimizda</a>
+    <a class="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white" href="contact.html">Bog'lanish</a>
+  </nav>
+</header>
+<main class="max-w-7xl mx-auto px-6 pb-16"><section class="mt-8 grid md:grid-cols-2 gap-6"><div class="glass p-6 rounded-2xl deep" data-aos="fade-right"><h3 class="font-semibold text-xl">Aloqa</h3><p class="text-sm mt-2 text-slate-300/80">Savollar, hamkorlik yoki demo uchun xabar qoldiring.</p><form id="contactForm" class="mt-4 space-y-3"><input required class="w-full p-3 rounded-lg bg-transparent border border-white/6" placeholder="Ismingiz" /><input required class="w-full p-3 rounded-lg bg-transparent border border-white/6" placeholder="Email yoki telefon" /><textarea required class="w-full p-3 rounded-lg bg-transparent border border-white/6" rows="4" placeholder="Xabaringiz"></textarea><button type="submit" class="px-4 py-2 rounded bg-indigo-600">Yuborish</button></form></div><div class="glass p-6 rounded-2xl deep" data-aos="fade-left"><div id="map" style="height:360px;border-radius:12px"></div><div class="text-sm mt-3 text-slate-300/80">Ofis: Toshkent</div></div></section>
+<footer class="max-w-7xl mx-auto p-6 mt-12 text-slate-300">
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <div class="font-semibold text-white">Parko</div>
+      <div class="text-sm mt-2">Online parkovka boshqaruvi — Toshkent va O‘zbekiston uchun.</div>
+      <div class="mt-4 text-xs">© Parko 2025. Barcha huquqlar himoyalangan.</div>
+    </div>
+    <div class="text-sm">
+      <div class="font-semibold">Manzil</div>
+      <div class="mt-2">Toshkent, O'zbekiston</div>
+      <div class="mt-3">Ijtimoiy: @logiclayer</div>
+    </div>
+  </div>
+</footer>
+</main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script><script>// Basic JS for demo interactivity across pages
+document.addEventListener('DOMContentLoaded', function(){
+  if(window.AOS) AOS.init({duration:800, once:true});
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const menuEl = document.getElementById('mobileMenu');
+  if(menuBtn && menuEl){
+    menuBtn.addEventListener('click', ()=> menuEl.classList.toggle('hidden'));
+  }
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Xabar yuborildi! (demo)');
+      contactForm.reset();
+    });
+  }
+});
+  const map = L.map('map').setView([41.311081,69.240562], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(map);
+  L.marker([41.311081,69.240562]).addTo(map).bindPopup('Parko Office (demo)').openPopup();
+</script></body></html>
